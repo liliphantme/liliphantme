@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>縦書きリーダー · Japanese Reader</title>
+  <meta name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="縦書きリーダー" />
+  <link rel="apple-touch-icon" href="icons/icon-180.png" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top toolbar -->
+  <header id="topbar">
+    <label class="iconbtn" id="openBtn" title="PDFを開く">
+      <span class="ico">📂</span>
+      <input id="fileInput" type="file" accept="application/pdf,.pdf" hidden />
+    </label>
+    <button class="iconbtn" id="fontMinus" title="文字を小さく">A−</button>
+    <button class="iconbtn" id="fontPlus" title="文字を大きく">A＋</button>
+    <div id="progress" class="progress">—</div>
+    <button class="iconbtn" id="settingsBtn" title="設定">⚙︎</button>
+  </header>
+
+  <!-- Reader surface -->
+  <main id="reader" aria-label="本文"></main>
+
+  <!-- Empty state -->
+  <section id="empty">
+    <div class="empty-card">
+      <h1>縦書きリーダー</h1>
+      <p>日本語の本を縦書き・右から左で読みます。<br />文字をタップすると中国語の意味とカタカナ読みが表示されます。</p>
+      <button class="primary" id="emptyOpen">📂 PDFを開く</button>
+      <p class="hint">初回は <strong>⚙︎ 設定</strong> から OpenAI API キーを入力してください。</p>
+    </div>
+  </section>
+
+  <!-- Page navigation -->
+  <button class="navbtn nav-next" id="navNext" title="次へ（左）" hidden>‹</button>
+  <button class="navbtn nav-prev" id="navPrev" title="前へ（右）" hidden>›</button>
+
+  <!-- Translation popup -->
+  <div id="popup" class="popup" hidden>
+    <button class="popup-close" id="popupClose" aria-label="閉じる">×</button>
+    <div class="popup-body" id="popupBody"></div>
+  </div>
+
+  <!-- Settings modal -->
+  <div id="settings" class="modal" hidden>
+    <div class="modal-card">
+      <h2>設定</h2>
+      <label class="field">
+        <span>OpenAI API キー</span>
+        <input id="apiKey" type="password" autocomplete="off" autocapitalize="off"
+               autocorrect="off" spellcheck="false" placeholder="sk-..." />
+      </label>
+      <label class="field">
+        <span>モデル</span>
+        <input id="model" type="text" autocomplete="off" placeholder="gpt-4o-mini" />
+      </label>
+      <label class="field">
+        <span>本文の書体</span>
+        <select id="fontFamily">
+          <option value="mincho">明朝（Mincho）</option>
+          <option value="gothic">ゴシック（Gothic）</option>
+        </select>
+      </label>
+      <p class="hint">キーは端末内（localStorage）にのみ保存され、翻訳時に OpenAI へ直接送信されます。</p>
+      <div class="modal-actions">
+        <button class="ghost" id="settingsCancel">キャンセル</button>
+        <button class="primary" id="settingsSave">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading overlay -->
+  <div id="loading" class="loading" hidden>
+    <div class="spinner"></div>
+    <div id="loadingText">読み込み中…</div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
